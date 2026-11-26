@@ -1,478 +1,832 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" translate="no">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CỜ CA RÔ WEB - ĐẤU VỚI MÁY (AI) HOÀN CHỈNH</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #d2a06e;
-            color: #8b4513;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin: 0;
-            padding: 10px;
-        }
-        h1 {
-            color: #8b0000;
-            margin: 5px 0;
-            font-size: 25px;
-            font-weight: bold;
-        }
-        .panel-top {
-            background-color: #ebd2a0;
-            border: 2px solid #a0522d;
-            padding: 15px;
-            border-radius: 5px;
-            width: 662px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            margin-bottom: 15px;
-            box-sizing: border-box;
-        }
-        .control-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .control-group {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-        .control-group label {
-            font-weight: bold;
-            font-size: 13px;
-            color: #8b4513;
-        }
-        button, select {
-            font-size: 14px;
-            font-weight: bold;
-            padding: 8px 12px;
-            cursor: pointer;
-            border-radius: 4px;
-            border: 1px solid #a0522d;
-            background-color: #f5deb3;
-            color: #8b4513;
-        }
-        button:active { transform: scale(0.98); }
-        .status-section {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-top: 1px dashed #a0522d;
-            padding-top: 10px;
-        }
-        #lblThoiGian {
-            font-size: 16px;
-            font-weight: bold;
-            color: #ff0000;
-            width: 250px;
-        }
-        #lblTySo {
-            font-size: 16px;
-            font-weight: bold;
-            color: #008000;
-        }
-        .board-container {
-            background-color: #ebd2a0;
-            padding: 10px;
-            border-radius: 5px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            border: 2px solid #a0522d;
-            width: 662px;
-            height: 662px;
-            box-sizing: border-box;
-            margin-bottom: 20px;
-        }
-        .grid-caro {
-            display: grid;
-            grid-template-columns: repeat(20, 32px);
-            grid-template-rows: repeat(20, 32px);
-            background-color: #a0522d;
-            width: 640px;
-            height: 640px;
-            box-sizing: border-box;
-        }
-        .box-cell {
-            width: 32px;
-            height: 32px;
-            background-color: #f5deb3;
-            border: 1px solid #a0522d; 
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            user-select: none;
-            box-sizing: border-box;
-            transition: all 0.2s ease;
-        }
-        .box-cell:hover {
-            background-color: #ffebd2 !important;
-        }
-
-        /* --- CÁC CLASS HIỆU ỨNG ĐƯỢC TỐI ƯU TRÁNH ĐÈ MÀU NỀN --- */
-        /* Hiệu ứng nhấp nháy cho ô máy vừa đi */
-        .may-vua-di {
-            animation: nhapNhayMay 0.6s infinite alternate !important;
-            border: 2px solid #0000ff !important;
-            z-index: 5;
-        }
-        @keyframes nhapNhayMay {
-            from { background-color: #f5deb3; }
-            to { background-color: #6495ed; } /* Nhấp nháy sang màu xanh dương nhạt */
-        }
-
-        /* Hiệu ứng bọc lấp lánh cho 5 ô thắng cuộc */
-        .o-thang-cuoc {
-            animation: oThangCuocAnimation 0.6s infinite alternate !important;
-            border: 2px solid #ff4500 !important;
-            box-shadow: inset 0 0 10px #ff4500, 0 0 10px #ff4500 !important;
-            z-index: 10;
-        }
-        @keyframes oThangCuocAnimation {
-            from {
-                background-color: #ffd700 !important;
-                transform: scale(1);
-            }
-            to {
-                background-color: #ff8c00 !important;
-                transform: scale(1.1); /* Hơi phồng nhẹ lên tạo điểm nhấn */
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dịch Nghe Tiếng Anh & Đoạn Văn Việt ↔ Anh</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+    }
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 1.4rem;
+      margin: 0;
+    }
+    .sub {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    .banner {
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+    .banner-warn {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.12);
+      color: #fde68a;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #334155;
+      color: #e2e8f0;
+    }
+    .status {
+      font-size: 0.82rem;
+      color: #38bdf8;
+    }
+    .label {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px 12px;
+      min-height: 76px;
+      max-height: 220px;
+      overflow-y: auto;
+      font-size: 0.96rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    textarea {
+      width: 100%;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 10px 12px;
+      min-height: 110px;
+      resize: vertical;
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+    .result-en {
+      color: #4ade80;
+      font-weight: 600;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    button:active { transform: scale(0.98); }
+    button:hover:not(:disabled) { opacity: 0.92; }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-en { background: #0d9488; color: #fff; flex: 1; }
+    .btn-done-en { background: #d97706; color: #fff; flex: 1; }
+    .btn-vi-mic { background: #2563eb; color: #fff; flex: 1; }
+    .btn-vi-trans { background: #16a34a; color: #fff; flex: 1; }
+    .btn-sec { background: #334155; color: #f8fafc; }
+    .btn-guide { background: #7c3aed; color: #fff; padding: 8px 14px; }
+    .btn-listening { background: #dc2626 !important; animation: pulse 1.2s infinite; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .sentence-log {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px 12px;
+      min-height: 150px;
+      max-height: 280px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sentence-pair {
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 6px;
+    }
+    .sentence-pair:last-child { border-bottom: none; padding-bottom: 0; }
+    .en-line { color: #e2e8f0; font-size: 0.92rem; }
+    .vi-line { color: #fbbf24; font-weight: 600; font-size: 0.95rem; margin-top: 2px; }
+    .debug-line { color: #94a3b8; font-size: 0.76rem; margin-top: 2px; }
+    .opt-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 16px;
+      max-width: 660px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .guide-list {
+      margin: 0;
+      padding-left: 20px;
+      line-height: 1.65;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+    .guide-list li { margin-bottom: 8px; }
+  </style>
 </head>
 <body>
-
-    <h1>CỜ CA RÔ - ĐẤU VỚI MÁY (AI)</h1>
-
-    <div class="panel-top">
-        <div class="control-row">
-            <button id="btnPlayMain">CHƠI / CHƠI LẠI ↺</button>
-            <button id="btnUndoMain" style="background-color: #87cefa; color: #000000;">Hoàn Nước ↩</button>
-            <button id="btnAmThanh">NHẠC: 🔊 OFF</button>
-            
-            <div class="control-group">
-                <label>Giao Diện</label>
-                <select id="cbGiaoDien">
-                    <option value="2">Gỗ</option>
-                </select>
-            </div>
-
-            <div class="control-group">
-                <label>Kiểu Quân Cờ</label>
-                <select id="cbKieuQuanCo">
-                    <option value="0">Kiểu: O - X</option>
-                </select>
-            </div>
-
-            <div class="control-group">
-                <label>Chơi Trước</label>
-                <select id="cbLuotDiTruoc">
-                    <option value="0">Bạn (X)</option>
-                    <option value="1">Máy (O)</option>
-                </select>
-            </div>
-
-            <div class="control-group">
-                <label>Thời Gian</label>
-                <select id="cbCaiDatThoiGian">
-                    <option value="-1">Vô hạn</option>
-                </select>
-            </div>
-
-            <div class="control-group">
-                <label>Cấp Độ</label>
-                <select id="cbCapDo">
-                    <option value="1">Thông Minh (AI)</option>
-                </select>
-            </div>
-        </div>
-
-        <div class="status-section">
-            <div id="lblThoiGian">Nhấn CHƠI để bắt đầu</div>
-            <canvas id="panelDongHo" width="60" height="60"></canvas>
-            <div id="lblTySo">Tỷ số ván đấu ➔ Bạn: 0 - Máy: 0</div>
-        </div>
+  <div class="app">
+    <div class="header-row">
+      <h1>📝AI TRỢ LÝ PHIÊN DỊCH</h1>
+      <button id="btnOpenGuide" class="btn-guide" type="button">📘 HƯỚNG DẪN</button>
     </div>
+    <div class="sub">1. Nghe tiếng Anh bên ngoài → Hiện chữ tiếng Việt từng câu | 2. Viết hoặc đọc đoạn văn tiếng Việt → Hiện chữ tiếng Anh</div>
 
-    <div class="board-container">
-        <div id="banCo" class="grid-caro">
-            <!-- GIỮ NGUYÊN: Tự động sinh 400 ô cờ 20x20 của file gốc -->
-            <script>
-                for (let r = 0; r < 20; r++) {
-                    for (let c = 0; c < 20; c++) {
-                        document.write('<div class="box-cell" id="cell-' + r + '-' + c + '" data-row="' + r + '" data-col="' + c + '"></div>');
-                    }
-                }
-            </script>
+    <div id="envBanner" class="banner">Đang kiểm tra trình duyệt...</div>
+
+    <div class="grid">
+      <!-- CHỨC NĂNG 1: NGHE TIẾNG ANH -> HIỆN CHỮ TIẾNG VIỆT TỪNG CÂU -->
+      <div class="card">
+        <div class="card-header">
+          <span class="badge">1. NGHE TIẾNG ANH → CHỮ TIẾNG VIỆT</span>
+          <span id="statusEn" class="status">Sẵn sàng</span>
         </div>
+
+        <div>
+          <div class="label">Câu tiếng Anh đang nghe tạm thời:</div>
+          <div id="liveEnBox" class="box" style="min-height: 54px; color: #94a3b8;">—</div>
+        </div>
+
+        <div>
+          <div class="label">
+            <span>Từng câu tiếng Anh đã nghe &amp; dịch sang tiếng Việt:</span>
+            <button id="btnCopyEnLog" class="btn-sec" type="button" style="padding: 3px 8px; font-size: 0.76rem;">📋 Sao chép</button>
+          </div>
+          <div id="enToViLog" class="sentence-log">
+            <div style="color: #64748b; font-size: 0.88rem;">Chưa có câu nào. Bấm "Bắt đầu nghe tiếng Anh" để thu từng câu...</div>
+          </div>
+        </div>
+
+        <div class="opt-row">
+          <input id="chkContinuousEn" type="checkbox" checked />
+          <label for="chkContinuousEn">Nghe liên tục nhiều câu (tự dịch ngay khi dứt từng câu)</label>
+        </div>
+
+        <div class="btn-row">
+          <button id="btnToggleEn" class="btn-en" type="button">🎧 Bắt đầu nghe tiếng Anh</button>
+          <button id="btnFinishEn" class="btn-done-en" type="button" disabled>✅ Dừng &amp; dịch câu đã đọc</button>
+          <button id="btnClearEn" class="btn-sec" type="button">🗑️ Xóa</button>
+        </div>
+      </div>
+
+      <!-- CHỨC NĂNG 2: VIẾT HOẶC ĐỌC ĐOẠN VĂN TIẾNG VIỆT -> CHỮ TIẾNG ANH -->
+      <div class="card">
+        <div class="card-header">
+          <span class="badge">2. VIẾT / ĐỌC ĐOẠN VĂN TIẾNG VIỆT → CHỮ TIẾNG ANH</span>
+          <span id="statusVi" class="status">Sẵn sàng</span>
+        </div>
+
+        <div>
+          <div class="label">
+            <span>Đoạn văn tiếng Việt (nhập chữ hoặc bấm mic để đọc thêm):</span>
+            <button id="btnClearViInput" class="btn-sec" type="button" style="padding: 3px 8px; font-size: 0.76rem;">Xóa đoạn tiếng Việt</button>
+          </div>
+          <textarea id="viParagraphInput" placeholder="Nhập đoạn văn tiếng Việt vào đây, hoặc bấm nút '🎤 Đọc đoạn tiếng Việt' bên dưới để đọc nhiều câu liên tiếp..."></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button id="btnMicVi" class="btn-vi-mic" type="button">🎤 Đọc đoạn tiếng Việt</button>
+          <button id="btnTranslateVi" class="btn-vi-trans" type="button">🌐 Dịch sang tiếng Anh</button>
+        </div>
+
+        <div>
+          <div class="label">
+            <span>Bản dịch tiếng Anh (chữ):</span>
+            <button id="btnCopyEnOut" class="btn-sec" type="button" style="padding: 3px 8px; font-size: 0.76rem;">📋 Sao chép đoạn văn tiếng Anh</button>
+          </div>
+          <div id="enParagraphOutput" class="box result-en" style="min-height: 110px;">—</div>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <script>
-        let banCoMang = new Map();
-        let dangChoi = false;
-        let luotCuaMay = false;
-        let lichSuNuocDi = []; 
-        let tySoBan = 0;
-        let tySoMay = 0;
+  <!-- MODAL HƯỚNG DẪN -->
+  <div id="guideModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 style="margin:0; font-size:1.1rem;">📘 HƯỚNG DẪN SỬ DỤNG</h2>
+        <button id="btnCloseGuide" class="btn-sec" type="button" style="padding:6px 12px;">✕ Đóng</button>
+      </div>
+      <ol class="guide-list">
+        <li><strong>Chức năng 1 (Nghe tiếng Anh → Dịch chữ tiếng Việt từng câu):</strong> Bấm <strong>🎧 Bắt đầu nghe tiếng Anh</strong>. Khi người nói tiếng Anh đọc xong, bạn có thể bấm <strong>✅ Dừng &amp; dịch câu đã đọc</strong> để chốt dừng nghe ngay và dịch phần tiếng Anh vừa đọc sang tiếng Việt, hoặc bấm <strong>⏹ Dừng nghe tiếng Anh</strong>.</li>
+        <li><strong>Chức năng 2 (Viết hoặc đọc đoạn văn tiếng Việt → Dịch chữ tiếng Anh):</strong> Gõ đoạn văn tiếng Việt vào ô hoặc bấm <strong>🎤 Đọc đoạn tiếng Việt</strong> để đọc nhiều câu liên tục, rồi bấm <strong>🌐 Dịch sang tiếng Anh</strong> (hoặc nhấn <code>Ctrl + Enter</code>).</li>
+        
+      </ol>
+    </div>
+  </div>
 
-        // Khởi tạo các đối tượng âm thanh từ file có sẵn của bạn
-        const mAudioNen = new Audio('background.wav');
-        const mAudioThang = new Audio('win.wav');
-        const mAudioThua = new Audio('lose.wav');
+  <script>
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-        // Cấu hình nhạc nền lặp đi lặp lại liên tục
-        mAudioNen.loop = true;
-        let trangThaiNhac = false; // Mặc định ban đầu tắt nhạc nền
+    const envBanner = document.getElementById("envBanner");
+    const btnOpenGuide = document.getElementById("btnOpenGuide");
+    const btnCloseGuide = document.getElementById("btnCloseGuide");
+    const guideModal = document.getElementById("guideModal");
 
-        let btnPlay, btnUndo, btnAmThanh, lblThoiGian, lblTySo, cbLuotDiTruoc, cacOVuong;
+    (function checkEnv() {
+      const proto = location.protocol;
+      const hasSR = Boolean(SpeechRecognition);
+          })();
 
-        window.addEventListener("DOMContentLoaded", function() {
-            btnPlay = document.getElementById("btnPlayMain");
-            btnUndo = document.getElementById("btnUndoMain");
-            btnAmThanh = document.getElementById("btnAmThanh");
-            lblThoiGian = document.getElementById("lblThoiGian");
-            lblTySo = document.getElementById("lblTySo");
-            cbLuotDiTruoc = document.getElementById("cbLuotDiTruoc");
-            cacOVuong = document.querySelectorAll(".box-cell");
+    btnOpenGuide.addEventListener("click", () => guideModal.classList.add("open"));
+    btnCloseGuide.addEventListener("click", () => guideModal.classList.remove("open"));
+    guideModal.addEventListener("click", (e) => {
+      if (e.target === guideModal) guideModal.classList.remove("open");
+    });
 
-            btnPlay.addEventListener("click", batDauTroChoi);
+    function normalizeForCompare(s) {
+      return (s || "")
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}]+/gu, " ")
+        .trim();
+    }
 
-            // Xử lý sự kiện bật/tắt nhạc nền
-            btnAmThanh.addEventListener("click", function() {
-                trangThaiNhac = !trangThaiNhac;
-                if (trangThaiNhac) {
-                    mAudioNen.play().catch(err => console.log("Trình duyệt chặn tự động phát nhạc:", err));
-                    btnAmThanh.innerText = "NHẠC: 🔊 ON";
-                    btnAmThanh.style.backgroundColor = "#98fb98"; 
-                } else {
-                    mAudioNen.pause();
-                    btnAmThanh.innerText = "NHẠC: 🔇 OFF";
-                    btnAmThanh.style.backgroundColor = "#f5deb3"; 
-                }
-            });
+    function hasVietnameseDiacritics(s) {
+      return /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(s || "");
+    }
 
-            btnUndo.addEventListener("click", function() {
-                if (!dangChoi || lichSuNuocDi.length < 2) return; 
-                
-                // Xóa hiệu ứng nhấp nháy cũ trước khi hoàn nước
-                cacOVuong.forEach(o => o.classList.remove("may-vua-di"));
+    function isUntranslatedEcho(outText, sourceText, sourceLang, targetLang) {
+      if (!outText || !outText.trim()) return true;
+      if (sourceLang === targetLang) return false;
+      const normOut = normalizeForCompare(outText);
+      const normSrc = normalizeForCompare(sourceText);
+      if (!normOut) return true;
+      if (targetLang === "vi" && normOut === normSrc && !hasVietnameseDiacritics(outText)) {
+        return true;
+      }
+      return normOut === normSrc;
+    }
 
-                for(let i = 0; i < 2; i++) {
-                    let nuocCuoi = lichSuNuocDi.pop();
-                    if(nuocCuoi) {
-                        let khoaMa = nuocCuoi.r + "-" + nuocCuoi.c;
-                        banCoMang.delete(khoaMa);
-                        let cell = document.getElementById("cell-" + nuocCuoi.r + "-" + nuocCuoi.c);
-                        cell.innerText = "";
-                        cell.style.backgroundColor = "#f5deb3";
-                    }
-                }
-                luotCuaMay = false;
-                lblThoiGian.innerText = "Đã lùi nước đi. Lượt của bạn (X)";
-            });
+    async function fetchJsonWithTimeout(url, options, timeoutMs) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs || 6000);
+      try {
+        const res = await fetch(url, Object.assign({}, options || {}, { signal: controller.signal }));
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
 
-            cacOVuong.forEach(function(cell) {
-                cell.addEventListener("click", function() {
-                    if (!dangChoi) {
-                        alert("Vui lòng nhấn nút 'CHƠI / CHƠI LẠI' để bắt đầu đấu với Máy!");
-                        return;
-                    }
-if (luotCuaMay) return;
-const r = parseInt(this.getAttribute("data-row"));
-const c = parseInt(this.getAttribute("data-col"));
-let khoaMa = r + "-" + c;
-if (banCoMang.has(khoaMa)) return;
-// Khi người chơi bấm đi, dọn sạch hiệu ứng nhấp nháy của Máy ở nước trước đó
-cacOVuong.forEach(o => o.classList.remove("may-vua-di"));
-// Bạn đi quân (X)
-thucHienNuocDi(r, c, "X");
-let oThangList = tim5OChienThang(r, c, "X");
-if (oThangList.length >= 5) {
-lblThoiGian.innerText = "CHÚC MỪNG! Bạn đã thắng Máy!";
-tySoBan = tySoBan + 1;
-capNhatTySo();
-dangChoi = false;
-// Kích hoạt bọc hiệu ứng cho 5 ô thắng cuộc
-hienThiHieuUngThang(oThangList);
-// Phát âm thanh chiến thắng
-mAudioThang.currentTime = 0;
-mAudioThang.play().catch(() => {});
-return;
-}
-luotCuaMay = true;
-lblThoiGian.innerText = "Máy đang phân tích nước cờ...";
-setTimeout(mayDiNuoc, 400);
-});
-});
-});
-function batDauTroChoi() {
-banCoMang.clear();
-lichSuNuocDi = [];
-dangChoi = true;
-cacOVuong.forEach(function(cell) {
-cell.innerText = "";
-cell.style.color = "#000000";
-cell.style.backgroundColor = "#f5deb3";
-cell.classList.remove("may-vua-di", "o-thang-cuoc"); // Xóa bỏ toàn bộ các lớp hiệu ứng cũ
-});
-if (trangThaiNhac) {
-mAudioNen.play().catch(() => {});
-}
-if (cbLuotDiTruoc.value === "1") {
-luotCuaMay = true;
-lblThoiGian.innerText = "Máy đang phân tích nước cờ...";
-setTimeout(mayDiNuoc, 500);
-} else {
-luotCuaMay = false;
-lblThoiGian.innerText = "Lượt đi của bạn (X)";
-}
-}
-function thucHienNuocDi(r, c, quanCo) {
-let khoaMa = r + "-" + c;
-banCoMang.set(khoaMa, quanCo);
-lichSuNuocDi.push({r: r, c: c});
-let cell = document.getElementById("cell-" + r + "-" + c);
-cell.innerText = quanCo;
-cell.style.color = (quanCo === "X") ? "#ff0000" : "#0000ff";
-if (quanCo === "X") {
-cell.style.backgroundColor = "#ffebd2";
-} else {
-// Nếu là Máy đi, thêm class hiệu ứng nhấp nháy vào ô này
-cell.classList.add("may-vua-di");
-}
-}
-function hienThiHieuUngThang(danhSachO) {
-danhSachO.forEach(pos => {
-let cell = document.getElementById("cell-" + pos.r + "-" + pos.c);
-if (cell) {
-cell.classList.add("o-thang-cuoc");
-}
-});
-}
-function capNhatTySo() {
-lblTySo.innerText = "Tỷ số ván đấu ➔ Bạn: " + tySoBan + " - Máy: " + tySoMay;
-}
-function mayDiNuoc() {
-if (!dangChoi) return;
-let diemCaoNhat = -1;
-let targetR = 10;
-let targetC = 10;
-if (lichSuNuocDi.length === 0) {
-thucHienNuocDi(10, 10, "O");
-luotCuaMay = false;
-lblThoiGian.innerText = "Lượt đi của bạn (X)";
-return;
-}
-for (let r = 0; r < 20; r++) {
-for (let c = 0; c < 20; c++) {
-let khoaMa = r + "-" + c;
-if (!banCoMang.has(khoaMa)) {
-let diemTanCong = chamDiemO(r, c, "O");
-let diemPhongNgu = chamDiemO(r, c, "X");
-let tongDiem = diemTanCong + (diemPhongNgu * 2.5);
-if (tongDiem > diemCaoNhat) {
-diemCaoNhat = tongDiem;
-targetR = r;
-targetC = c;
-}
-}
-}
-}
-// Máy hạ quân (O)
-thucHienNuocDi(targetR, targetC, "O");
-let oThangList = tim5OChienThang(targetR, targetC, "O");
-if (oThangList.length >= 5) {
-lblThoiGian.innerText = "MÁY ĐÃ THẮNG! Hãy thử lại ván mới.";
-tySoMay = tySoMay + 1;
-capNhatTySo();
-dangChoi = false;
-// Máy thắng thì dọn nhấp nháy thông thường và bọc 5 ô thắng bằng hiệu ứng lớn
-cacOVuong.forEach(o => o.classList.remove("may-vua-di"));
-hienThiHieuUngThang(oThangList);
-// Phát âm thanh thua cuộc
-mAudioThua.currentTime = 0;
-mAudioThua.play().catch(() => {});
-return;
-}
-luotCuaMay = false;
-lblThoiGian.innerText = "Lượt đi của bạn (X)";
-}
-function demQuan(r, c, dr, dc, quanCo) {
-let dem = 0;
-let nr = r + dr;
-let nc = c + dc;
-for (let i = 0; i < 4; i++) {
-let khoaMa = nr + "-" + nc;
-if (nr >= 0 && nr < 20 && nc >= 0 && nc < 20 && banCoMang.get(khoaMa) === quanCo) {
-dem++;
-nr += dr;
-nc += dc;
-} else {
-break;
-}
-}
-return dem;
-}
-// Thu thập danh sách tọa độ của chuỗi ô thắng hàng
-function thuThapOThangHang(r, c, dr, dc, quanCo) {
-let list = [{r: r, c: c}];
-let nr = r + dr;
-let nc = c + dc;
-while (nr >= 0 && nr < 20 && nc >= 0 && nc < 20 && banCoMang.get(nr + "-" + nc) === quanCo) {
-list.push({r: nr, c: nc});
-nr += dr;
-nc += dc;
-}
-nr = r - dr;
-nc = c - dc;
-while (nr >= 0 && nr < 20 && nc >= 0 && nc < 20 && banCoMang.get(nr + "-" + nc) === quanCo) {
-list.push({r: nr, c: nc});
-nr -= dr;
-nc -= dc;
-}
-return list;
-}
-/* ĐÃ SỬA CHUẨN: Quét 4 hướng thuần túy không gây crash kịch bản */
-function tim5OChienThang(r, c, quanCo) {
-let huongDi = [
-{ dr: 0, dc: 1 },  // Hướng ngang
-{ dr: 1, dc: 0 },  // Hướng dọc
-{ dr: 1, dc: 1 },  // Hướng chéo xuôi
-{ dr: 1, dc: -1 }  // Hướng chéo ngược
-];
-for (let i = 0; i < huongDi.length; i++) {
-let h = huongDi[i];
-let ketQua = thuThapOThangHang(r, c, h.dr, h.dc, quanCo);
-if (ketQua.length >= 5) return ketQua;
-}
-return [];
-}
-function chamDiemO(r, c, quanCo) {
-let tongDiem = 0;
-tongDiem += tinhDiemGiaTri(demQuan(r, c, 0, 1, quanCo) + demQuan(r, c, 0, -1, quanCo));
-tongDiem += tinhDiemGiaTri(demQuan(r, c, 1, 0, quanCo) + demQuan(r, c, -1, 0, quanCo));
-tongDiem += tinhDiemGiaTri(demQuan(r, c, 1, 1, quanCo) + demQuan(r, c, -1, -1, quanCo));
-tongDiem += tinhDiemGiaTri(demQuan(r, c, 1, -1, quanCo) + demQuan(r, c, -1, 1, quanCo));
-return tongDiem;
-}
-function tinhDiemGiaTri(soQuan) {
-if (soQuan >= 4) return 100000;
-if (soQuan === 3) return 5000;
-if (soQuan === 2) return 300;
-if (soQuan === 1) return 10;
-return 0;
-}
-function kiemTraChienThang(r, c, quanCo) {
-return tim5OChienThang(r, c, quanCo).length >= 5;
-}
+    async function translateText(text, sourceLang, targetLang) {
+      const cleanText = (text || "").trim();
+      if (!cleanText) return "";
 
+      const candidates = [];
+      const errors = [];
 
+      // 1. MyMemory Translation API
+      try {
+        const urlMM = "https://api.mymemory.translated.net/get?q="
+          + encodeURIComponent(cleanText)
+          + "&langpair=" + encodeURIComponent(sourceLang + "|" + targetLang);
+        const dataMM = await fetchJsonWithTimeout(urlMM, null, 6000);
+        const outMM = dataMM && dataMM.responseData && dataMM.responseData.translatedText
+          ? dataMM.responseData.translatedText.trim()
+          : "";
+        if (outMM) {
+          if (!isUntranslatedEcho(outMM, cleanText, sourceLang, targetLang)) {
+            return { text: outMM, via: "MyMemory" };
+          }
+          candidates.push({ text: outMM, via: "MyMemory(echo)" });
+        }
+      } catch (e) {
+        errors.push("MyMemory: " + (e.message || e));
+      }
 
+      // 2. Google Translate public endpoint (client=gtx)
+      try {
+        const urlGtx = "https://translate.googleapis.com/translate_a/single?client=gtx&sl="
+          + encodeURIComponent(sourceLang)
+          + "&tl=" + encodeURIComponent(targetLang)
+          + "&dt=t&q=" + encodeURIComponent(cleanText);
+        const dataGtx = await fetchJsonWithTimeout(urlGtx, null, 6000);
+        if (Array.isArray(dataGtx) && Array.isArray(dataGtx[0])) {
+          const outGtx = dataGtx[0].map(part => part && part[0] ? part[0] : "").join("").trim();
+          if (outGtx) {
+            if (!isUntranslatedEcho(outGtx, cleanText, sourceLang, targetLang)) {
+              return { text: outGtx, via: "GoogleGTX" };
+            }
+            candidates.push({ text: outGtx, via: "GoogleGTX(echo)" });
+          }
+        }
+      } catch (e) {
+        errors.push("GoogleGTX: " + (e.message || e));
+      }
+
+      // 3. Google Translate endpoint (client=dict-chrome-ex)
+      try {
+        const urlC5 = "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl="
+          + encodeURIComponent(sourceLang)
+          + "&tl=" + encodeURIComponent(targetLang)
+          + "&q=" + encodeURIComponent(cleanText);
+        const dataC5 = await fetchJsonWithTimeout(urlC5, null, 6000);
+        let outC5 = "";
+        if (Array.isArray(dataC5) && typeof dataC5[0] === "string") {
+          outC5 = dataC5[0].trim();
+        } else if (Array.isArray(dataC5) && Array.isArray(dataC5[0]) && typeof dataC5[0][0] === "string") {
+          outC5 = dataC5[0][0].trim();
+        }
+        if (outC5) {
+          if (!isUntranslatedEcho(outC5, cleanText, sourceLang, targetLang)) {
+            return { text: outC5, via: "GoogleC5" };
+          }
+          candidates.push({ text: outC5, via: "GoogleC5(echo)" });
+        }
+      } catch (e) {
+        errors.push("GoogleC5: " + (e.message || e));
+      }
+
+      // 4. Lingva Translate public API fallback
+      try {
+        const urlLingva = "https://lingva.ml/api/v1/"
+          + encodeURIComponent(sourceLang) + "/"
+          + encodeURIComponent(targetLang) + "/"
+          + encodeURIComponent(cleanText);
+        const dataLingva = await fetchJsonWithTimeout(urlLingva, null, 6000);
+        const outLingva = dataLingva && typeof dataLingva.translation === "string"
+          ? dataLingva.translation.trim()
+          : "";
+        if (outLingva) {
+          if (!isUntranslatedEcho(outLingva, cleanText, sourceLang, targetLang)) {
+            return { text: outLingva, via: "Lingva" };
+          }
+          candidates.push({ text: outLingva, via: "Lingva(echo)" });
+        }
+      } catch (e) {
+        errors.push("Lingva: " + (e.message || e));
+      }
+
+      if (candidates.length > 0) {
+        return candidates[0];
+      }
+      throw new Error(errors.join(" | ") || "Không kết nối được máy chủ dịch");
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    // ==================== PHẦN 1: NGHE TIẾNG ANH -> CHỮ TIẾNG VIỆT ====================
+    const btnToggleEn = document.getElementById("btnToggleEn");
+    const btnFinishEn = document.getElementById("btnFinishEn");
+    const btnClearEn = document.getElementById("btnClearEn");
+    const btnCopyEnLog = document.getElementById("btnCopyEnLog");
+    const chkContinuousEn = document.getElementById("chkContinuousEn");
+    const statusEn = document.getElementById("statusEn");
+    const liveEnBox = document.getElementById("liveEnBox");
+    const enToViLog = document.getElementById("enToViLog");
+
+    let enRec = null;
+    let isListeningEn = false;
+    let hasEnEntries = false;
+    let enEntries = [];
+    let enTranslateQueue = Promise.resolve();
+    let lastQueuedSentenceKey = "";
+    let lastQueuedAt = 0;
+    let latestInterimEn = "";
+
+    function setEnButtonsListeningState(listening) {
+      btnFinishEn.disabled = !listening;
+      if (listening) {
+        btnToggleEn.classList.add("btn-listening");
+        btnToggleEn.textContent = "⏹ Dừng nghe tiếng Anh";
+      } else {
+        btnToggleEn.classList.remove("btn-listening");
+        btnToggleEn.textContent = "🎧 Bắt đầu nghe tiếng Anh";
+      }
+    }
+
+    function stopEnListener() {
+      isListeningEn = false;
+      setEnButtonsListeningState(false);
+      if (enRec) {
+        try { enRec.abort(); } catch (e) {}
+        enRec = null;
+      }
+    }
+
+    function enqueueTranslatedEnSentence(enSentence) {
+      const sentence = (enSentence || "").replace(/\s+/g, " ").trim();
+      if (!sentence) return;
+
+      const now = Date.now();
+      const normKey = normalizeForCompare(sentence);
+      if (normKey && normKey === lastQueuedSentenceKey && (now - lastQueuedAt) < 2500) {
+        return;
+      }
+      lastQueuedSentenceKey = normKey;
+      lastQueuedAt = now;
+
+      enTranslateQueue = enTranslateQueue.then(async () => {
+        if (!hasEnEntries) {
+          enToViLog.innerHTML = "";
+          hasEnEntries = true;
+        }
+
+        const row = document.createElement("div");
+        row.className = "sentence-pair";
+        row.innerHTML = '<div class="en-line">EN: ' + escapeHtml(sentence) + '</div>'
+                      + '<div class="vi-line">VI: Đang dịch...</div>'
+                      + '<div class="debug-line"></div>';
+        enToViLog.appendChild(row);
+        enToViLog.scrollTop = enToViLog.scrollHeight;
+        statusEn.textContent = "Đang dịch câu tiếng Anh...";
+
+        try {
+          const result = await translateText(sentence, "en", "vi");
+          const viText = (result && result.text) ? result.text.trim() : "[Trống]";
+          const viaInfo = (result && result.via) ? result.via : "";
+          row.querySelector(".vi-line").textContent = "VI: " + viText;
+          const dbg = row.querySelector(".debug-line");
+          if (viaInfo.indexOf("(echo)") !== -1) {
+            dbg.textContent = "Lưu ý: các máy chủ dịch hiện trả về nguyên văn (" + viaInfo + ")";
+          } else {
+            dbg.textContent = "Nguồn dịch: " + viaInfo;
+          }
+          enEntries.push({ en: sentence, vi: viText });
+        } catch (err) {
+          row.querySelector(".vi-line").textContent = "VI: [Lỗi dịch]";
+          row.querySelector(".debug-line").textContent = err.message || String(err);
+        }
+
+        enToViLog.scrollTop = enToViLog.scrollHeight;
+        statusEn.textContent = isListeningEn ? "Đang nghe tiếng Anh..." : "Đã dừng";
+      });
+    }
+
+    function finishListeningAndTranslate() {
+      const pendingPhrase = (
+        latestInterimEn ||
+        (liveEnBox.textContent && liveEnBox.textContent !== "—" ? liveEnBox.textContent.trim() : "")
+      ).trim();
+      latestInterimEn = "";
+      liveEnBox.textContent = "—";
+      stopEnListener();
+      if (pendingPhrase) {
+        enqueueTranslatedEnSentence(pendingPhrase);
+      } else {
+        statusEn.textContent = "Đã dừng";
+      }
+    }
+
+    function startEnListener() {
+      if (!SpeechRecognition) {
+        statusEn.textContent = "Trình duyệt không hỗ trợ nhận diện giọng nói";
+        return;
+      }
+
+      if (isListeningVi) stopViListener();
+
+      isListeningEn = true;
+      lastQueuedSentenceKey = "";
+      latestInterimEn = "";
+      setEnButtonsListeningState(true);
+      statusEn.textContent = "Đang nghe tiếng Anh...";
+
+      const rec = new SpeechRecognition();
+      enRec = rec;
+      rec.lang = "en-US";
+      rec.interimResults = true;
+      rec.continuous = true;
+      rec.maxAlternatives = 1;
+
+      rec.onresult = (event) => {
+        let interimText = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            const finalSentence = transcript.trim();
+            latestInterimEn = "";
+            if (finalSentence) {
+              enqueueTranslatedEnSentence(finalSentence);
+            }
+          } else {
+            interimText += transcript;
+          }
+        }
+        const trimmedInterim = interimText.trim();
+        if (trimmedInterim) {
+          latestInterimEn = trimmedInterim;
+        }
+        liveEnBox.textContent = trimmedInterim || "—";
+      };
+
+      rec.onerror = (event) => {
+        const err = event.error || "";
+        if (err === "no-speech" && isListeningEn && chkContinuousEn.checked) {
+          return;
+        }
+        statusEn.textContent = "Lỗi micro: " + err;
+        stopEnListener();
+      };
+
+      rec.onend = () => {
+        const leftover = latestInterimEn.trim();
+        latestInterimEn = "";
+        liveEnBox.textContent = "—";
+        if (leftover && !isListeningEn) {
+          enqueueTranslatedEnSentence(leftover);
+        }
+        if (isListeningEn && chkContinuousEn.checked) {
+          try {
+            rec.start();
+          } catch (e) {
+            stopEnListener();
+            statusEn.textContent = "Đã dừng";
+          }
+        } else {
+          stopEnListener();
+          statusEn.textContent = "Đã dừng";
+        }
+      };
+
+      try {
+        rec.start();
+      } catch (e) {
+        stopEnListener();
+        statusEn.textContent = "Không bật được micro: " + e.message;
+      }
+    }
+
+    btnToggleEn.addEventListener("click", () => {
+      if (isListeningEn) {
+        finishListeningAndTranslate();
+      } else {
+        startEnListener();
+      }
+    });
+
+    btnFinishEn.addEventListener("click", () => {
+      if (isListeningEn) {
+        finishListeningAndTranslate();
+      }
+    });
+
+    btnClearEn.addEventListener("click", () => {
+      enEntries = [];
+      lastQueuedSentenceKey = "";
+      latestInterimEn = "";
+      hasEnEntries = false;
+      liveEnBox.textContent = "—";
+      enToViLog.innerHTML = '<div style="color: #64748b; font-size: 0.88rem;">Chưa có câu nào. Bấm "Bắt đầu nghe tiếng Anh" để thu từng câu...</div>';
+    });
+
+    btnCopyEnLog.addEventListener("click", () => {
+      if (!enEntries.length) return;
+      const text = enEntries.map(x => "EN: " + x.en + "\nVI: " + x.vi).join("\n\n");
+      navigator.clipboard?.writeText(text);
+      statusEn.textContent = "Đã sao chép!";
+      setTimeout(() => { if (!isListeningEn) statusEn.textContent = "Sẵn sàng"; }, 1500);
+    });
+
+    // ==================== PHẦN 2: VIẾT / ĐỌC ĐOẠN VĂN VIỆT -> CHỮ ANH ====================
+    const viParagraphInput = document.getElementById("viParagraphInput");
+    const btnMicVi = document.getElementById("btnMicVi");
+    const btnTranslateVi = document.getElementById("btnTranslateVi");
+    const btnClearViInput = document.getElementById("btnClearViInput");
+    const btnCopyEnOut = document.getElementById("btnCopyEnOut");
+    const enParagraphOutput = document.getElementById("enParagraphOutput");
+    const statusVi = document.getElementById("statusVi");
+
+    let viRec = null;
+    let isListeningVi = false;
+
+    function stopViListener() {
+      isListeningVi = false;
+      btnMicVi.classList.remove("btn-listening");
+      btnMicVi.textContent = "🎤 Đọc đoạn tiếng Việt";
+      if (viRec) {
+        try { viRec.abort(); } catch (e) {}
+        viRec = null;
+      }
+    }
+
+    function startViListener() {
+      if (!SpeechRecognition) {
+        statusVi.textContent = "Trình duyệt không hỗ trợ nhận diện giọng nói";
+        return;
+      }
+      if (isListeningEn) stopEnListener();
+
+      isListeningVi = true;
+      btnMicVi.classList.add("btn-listening");
+      btnMicVi.textContent = "⏹ Dừng đọc tiếng Việt";
+      statusVi.textContent = "Đang nghe đoạn tiếng Việt...";
+
+      const rec = new SpeechRecognition();
+      viRec = rec;
+      rec.lang = "vi-VN";
+      rec.interimResults = true;
+      rec.continuous = true;
+      rec.maxAlternatives = 1;
+
+      const baseText = viParagraphInput.value.trim();
+      let accumulatedFinal = "";
+
+      rec.onresult = (event) => {
+        let interim = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            const cleanPart = transcript.trim();
+            if (cleanPart) {
+              accumulatedFinal += (accumulatedFinal ? ". " : "") + cleanPart;
+            }
+          } else {
+            interim += transcript;
+          }
+        }
+        const combinedSpoken = (accumulatedFinal + (interim ? " " + interim.trim() : "")).trim();
+        viParagraphInput.value = baseText
+          ? (baseText + (combinedSpoken ? "\n" + combinedSpoken : ""))
+          : combinedSpoken;
+      };
+
+      rec.onerror = (event) => {
+        if (event.error === "no-speech" && isListeningVi) return;
+        statusVi.textContent = "Lỗi micro: " + (event.error || "");
+        stopViListener();
+      };
+
+      rec.onend = () => {
+        if (isListeningVi) {
+          try {
+            rec.start();
+          } catch (e) {
+            stopViListener();
+            statusVi.textContent = "Đã dừng đọc";
+          }
+        } else {
+          stopViListener();
+          statusVi.textContent = "Đã dừng đọc";
+        }
+      };
+
+      try {
+        rec.start();
+      } catch (e) {
+        stopViListener();
+        statusVi.textContent = "Không bật được micro: " + e.message;
+      }
+    }
+
+    btnMicVi.addEventListener("click", () => {
+      if (isListeningVi) {
+        stopViListener();
+        statusVi.textContent = "Đã dừng đọc";
+      } else {
+        startViListener();
+      }
+    });
+
+    async function runTranslateViParagraph() {
+      if (isListeningVi) stopViListener();
+      const raw = viParagraphInput.value.trim();
+      if (!raw) {
+        statusVi.textContent = "Hãy nhập hoặc đọc đoạn văn tiếng Việt trước";
+        return;
+      }
+      statusVi.textContent = "Đang dịch đoạn văn...";
+      enParagraphOutput.textContent = "Đang dịch...";
+      try {
+        const lines = raw.split(/\n+/);
+        const translatedLines = [];
+        for (const line of lines) {
+          const trimmed = line.trim();
+          if (trimmed) {
+            const res = await translateText(trimmed, "vi", "en");
+            translatedLines.push(res && res.text ? res.text : "");
+          }
+        }
+        enParagraphOutput.textContent = translatedLines.join("\n\n") || "—";
+        statusVi.textContent = "Đã dịch xong";
+      } catch (err) {
+        enParagraphOutput.textContent = "Lỗi dịch: " + err.message;
+        statusVi.textContent = "Dịch thất bại";
+      }
+    }
+
+    btnTranslateVi.addEventListener("click", runTranslateViParagraph);
+    viParagraphInput.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        runTranslateViParagraph();
+      }
+    });
+
+    btnClearViInput.addEventListener("click", () => {
+      if (isListeningVi) stopViListener();
+      viParagraphInput.value = "";
+      enParagraphOutput.textContent = "—";
+      statusVi.textContent = "Sẵn sàng";
+    });
+
+    btnCopyEnOut.addEventListener("click", () => {
+      const txt = enParagraphOutput.textContent.trim();
+      if (!txt || txt === "—") return;
+      navigator.clipboard?.writeText(txt);
+      statusVi.textContent = "Đã sao chép bản dịch!";
+      setTimeout(() => { statusVi.textContent = "Sẵn sàng"; }, 1500);
+    });
+  </script>
+</body>
+</html>
